@@ -12,9 +12,8 @@
 #   4. only with --prune-others: delete every other cluster -- last, so step 3 never
 #      orphans a relation
 #
-# A service can only be offered on a cluster that has what its chart needs:
-# coreservice-eu-1 has no mysql-operator or CNPG, so give it SERVICES= with the
-# standalone charts only.
+# A service can only be offered on a cluster that has what its chart needs. Since
+# 2026-11-30 coreservice-eu-1 runs mysql-operator and CNPG, so every catalog chart fits.
 #
 # Usage:
 #   ./sync-clusters-to-strapi.sh                 # dry-run, shows what would change
@@ -30,9 +29,7 @@
 #   SERVICES         comma-separated chart names (Strapi service `uuid`); empty = all listed
 #
 # e.g. CLUSTER_NAME=coreservice-eu-1 CLUSTER_DOMAIN=eu-core.apps.robots.beer \
-#      CLUSTER_LOCATION="Hetzner, EU" \
-#      SERVICES=ntfy,radicale,mailpit,actualbudget,homebox,qdrant,verdaccio \
-#      ./sync-clusters-to-strapi.sh
+#      CLUSTER_LOCATION="Hetzner, EU" ./sync-clusters-to-strapi.sh
 
 set -euo pipefail
 
